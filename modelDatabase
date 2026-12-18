@@ -1,5 +1,30 @@
 Entidades
 Users(Clientes,Fornecedores,gestores da plataforma)
 Produtos
+Categorias
 Carrinho_Compra
 
+Entidades-atributos
+
+*Users
+1-Primeiro_Nome;
+2-Sobrenome;
+3-Data_nascimento;
+4-Sexo;
+5-Telefone;
+6-Telefone_alternativo;
+7-Email;
+8-Id;
+
+*Produtos
+1-Nome;
+2-Descrição;
+3-Id;
+
+*Categorias
+1-Nome;
+2-Descrição;
+3-Id;
+
+
+Relacionamentos
