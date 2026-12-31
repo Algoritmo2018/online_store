@@ -64,26 +64,40 @@ Passo atual: nenhum (plano à espera de aprovação)
 - [ ] 2.7 Testes do catálogo
 - [ ] 2.8 Documentação da API (OpenAPI)
 
-### Etapa 3: utilizadores e login (auth-service)
-- [ ] 3.1 Utilizadores e perfis
-- [ ] 3.2 Registo com senha cifrada (BCrypt)
-- [ ] 3.3 Login com JWT
-- [ ] 3.4 core-service a validar o JWT
-- [ ] 3.5 Permissões: só o gestor altera o catálogo
-- [ ] 3.6 Testes de login e permissões
+### Etapa 3: React, catálogo
+- [ ] 3.1 Projeto React com Vite em `frontend/`
+- [ ] 3.2 CORS no backend
+- [ ] 3.3 Lista e detalhe dos produtos
+- [ ] 3.4 Testes
 
-### Etapa 4: compra (core-service)
-- [ ] 4.1 Endereços
-- [ ] 4.2 Carrinho
-- [ ] 4.3 Pedido a partir do carrinho, com transação e baixa de stock
-- [ ] 4.4 Pagamento simulado e estados do pedido
-- [ ] 4.5 Testes do fluxo de compra
+### Etapa 4: utilizadores e login (auth-service)
+- [ ] 4.1 Utilizadores e perfis
+- [ ] 4.2 Registo com BCrypt
+- [ ] 4.3 Login com JWT
+- [ ] 4.4 core-service a validar o JWT e as permissões
+- [ ] 4.5 Testes
 
-### Etapa 5: acabamentos
-- [ ] 5.1 Testes automáticos no GitHub Actions
-- [ ] 5.2 README com instruções para correr o projeto
-- [ ] 5.3 Frontend em React (referido no README, fora deste plano por agora)
+### Etapa 5: React, login
+- [ ] 5.1 Registo e login
+- [ ] 5.2 Rotas protegidas e envio do JWT
+- [ ] 5.3 Testes
 
-## Histórico
+### Etapa 6: compra (core-service)
+- [ ] 6.1 Endereços
+- [ ] 6.2 Carrinho
+- [ ] 6.3 Pedidos, com transação e baixa de stock
+- [ ] 6.4 Pagamento simulado
+- [ ] 6.5 Testes
 
-- 2026-12-31: leitura inicial do projeto, relatório e plano.
+### Etapa 7: React, compra
+- [ ] 7.1 Carrinho e endereços
+- [ ] 7.2 Finalizar pedido e meus pedidos
+- [ ] 7.3 Testes
+
+### Etapa 8: React, administração
+- [ ] 8.1 Produtos, categorias e stock
+- [ ] 8.2 Testes
+
+### Etapa 9: acabamentos
+- [ ] 9.1 GitHub Actions
+- [ ] 9.2 README
