@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController{
 
-    @GetMaping("/ping")
+    @GetMapping("/ping")
     public Map<String, String> ping(){
         return Map.of(
             "servico", "auth-service",

@@ -2,7 +2,7 @@ package com.chilembo.loja.auth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.framework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -14,11 +14,11 @@ public class SecurityConfig{
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         http
         .csrf(csrf-> csrf.disable())
-        .authorizedHttpRequests(auth->auth
+        .authorizeHttpRequests(auth->auth
             .requestMatchers("/auth/ping").permitAll().
             anyRequest().authenticated()
         );
 
-        return http.build;
+        return http.build();
     }
 }

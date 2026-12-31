@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/core")
 public class CoreController{
-    @GetMappimg("/ping")
+    @GetMapping("/ping")
     public Map<String, String> ping(){
         return Map.of(
             "servico","core-service",
