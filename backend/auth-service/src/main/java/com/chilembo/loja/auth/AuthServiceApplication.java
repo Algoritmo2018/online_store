@@ -1,4 +1,4 @@
-package com.chilembo.loja.auth_service;
+package com.chilembo.loja.auth;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,4 +1,4 @@
-package com.chilembo.loja.core_service;
+package com.chilembo.loja.core;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
