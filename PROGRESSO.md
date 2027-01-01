@@ -1,58 +1,46 @@
 # Progresso: loja virtual
 
-Última atualização: 2026-12-31
-Passo atual: nenhum (plano à espera de aprovação)
+Última atualização: 2027-01-01
+Passo atual: 0.5 (Docker Compose)
 
-## Estado
+## Regras de trabalho
 
-| Funcionalidade | Estado | Observação |
-|---|---|---|
-| Base do projeto | Incompleto | Dois serviços criados, mas nenhum compila |
-| Docker | Incompleto | Caminhos, versão do Java e variáveis por corrigir |
-| Produtos | Em falta | Só rascunho em `modelDatabase`, sem preço |
-| Categorias | Em falta | Só rascunho em `modelDatabase` |
-| Stock | Em falta | |
-| Utilizadores | Em falta | Só rascunho em `modelDatabase`, sem senha nem perfil |
-| Login e permissões | Incompleto | Existe `SecurityConfig`, mas não há login |
-| Carrinho | Em falta | Só o nome em `modelDatabase` |
-| Pedidos | Em falta | |
-| Pagamento simulado | Em falta | |
-| Endereços | Em falta | |
-| Validações | Em falta | Dependência instalada, sem uso |
-| Tratamento de erros | Em falta | |
-| Paginação | Em falta | |
-| Migrations | Em falta | Usa `ddl-auto: update` |
-| Testes | Incompleto | Só `contextLoads`, que ainda não passa |
-| Documentação da API | Em falta | |
+- O Luis escreve e executa tudo. O Claude nunca altera ficheiros, nem o `PROGRESSO.md`.
+- Um passo de cada vez, com um commit em inglês no fim de cada um (Conventional Commits).
+- O frontend em React faz parte deste projeto.
+- Tudo corre no Docker: MySQL, auth-service, core-service, React e testes.
+- Testes: `docker compose run --rm auth-test` e `docker compose run --rm core-test`.
+- Internet lenta: dependências em cache. Não usar `docker builder prune`.
+- O Claude não faz downloads nem builds e avisa antes de ser preciso descarregar algo.
 
 ## Erros por corrigir
 
-- [ ] E1. Senha da base de dados escrita nos dois `application.yml` e guardada no Git
-- [ ] E2. `java.version` é 27, mas o JDK instalado é o 21 e o Docker usa o 17
-- [ ] E3. Erros de escrita nos dois `SecurityConfig` e nos dois controllers
-- [ ] E4. Classe principal em `auth_service` / `core_service`: o Spring não encontra os controllers nem o `SecurityConfig`
-- [ ] E5. `docker-compose.yml`: `build` aponta para pastas que não existem
-- [ ] E6. `docker-compose.yml`: `DB_URL`, `DB_USERNAME` e `DB_PASSWORD` não são lidas pelo `application.yml`
-- [ ] E7. `docker-compose.yml`: falta `docker/mysql/init.sql`
-- [ ] E8. `/actuator/health` vai ficar bloqueado depois de corrigir E4, e o healthcheck do Docker falha
-- [ ] E9. Porta 3306 já ocupada na máquina: conflito com o MySQL do Docker
+- [ ] E1. Senha antiga no histórico do Git: usar uma nova no `.env`
+- [x] E2. Java 21 nos `pom.xml` e nos `Dockerfile`
+- [x] E3. Erros de escrita nos `SecurityConfig` e nos controllers
+- [x] E4. Classes principais no pacote certo
+- [ ] E5. `docker-compose.yml`: caminhos do `build` errados
+- [x] E6. `application.yml` lê `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`
+- [ ] E7. Falta `docker/mysql/init.sql`
+- [ ] E8. `/actuator/health` bloqueado pelo `SecurityConfig`
+- [ ] E9. Porta 3306 ocupada: usar a 3307
 - [ ] E10. Aplicação liga-se à base de dados como `root`
 - [ ] E11. `ddl-auto: update` em vez de migrations
-- [ ] E12. Falta `.gitignore` na raiz (necessário antes de criar o `.env`)
+- [x] E12. `.gitignore` na raiz
 
 ## Plano
 
 ### Etapa 0: pôr o projeto a funcionar
-- [ ] 0.1 Alinhar o Java na versão 21 (`pom.xml` e `Dockerfile`) (E2)
-- [ ] 0.2 Corrigir os erros de escrita e compilar (E3)
-- [ ] 0.3 Mover as classes principais e os testes para o pacote certo (E4)
-- [ ] 0.4 Tirar a senha do código, criar `.gitignore` na raiz e trocar a senha (E1, E6, E12)
-- [ ] 0.5 Corrigir o Docker Compose e libertar `/actuator/health` (E5, E7, E8, E9, E10)
-- [ ] 0.6 `/auth/ping` e `/core/ping` a responder 200 e testes a passar
+- [x] 0.1 Senha fora do código e `.gitignore` (E6, E12)
+- [x] 0.2 Java 21 (E2)
+- [x] 0.3 Erros de escrita e compilação (E3)
+- [x] 0.4 Classes principais e testes no pacote certo (E4)
+- [ ] 0.5 Docker Compose, `.env` e `/actuator/health` (E1, E5, E7, E8, E9, E10)
+- [ ] 0.6 Os dois ping a dar 200 e os testes a passar no Docker
 
 ### Etapa 1: modelo de dados
 - [ ] 1.1 Completar `modelDatabase`: preço, stock, senha, perfil, pedidos, endereços e relações
-- [ ] 1.2 Instalar o Flyway e mudar para `ddl-auto: validate` (E11)
+- [ ] 1.2 Flyway e `ddl-auto: validate` (E11)
 
 ### Etapa 2: catálogo (core-service)
 - [ ] 2.1 Categorias: migration, entidade e repository
@@ -101,3 +89,8 @@ Passo atual: nenhum (plano à espera de aprovação)
 ### Etapa 9: acabamentos
 - [ ] 9.1 GitHub Actions
 - [ ] 9.2 README
+
+## Histórico
+
+- 2026-12-31: leitura inicial, relatório e plano. Passos 0.1 a 0.4 concluídos.
+- 2027-01-01: decidido correr tudo no Docker.
