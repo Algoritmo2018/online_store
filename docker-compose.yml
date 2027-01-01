@@ -4,13 +4,15 @@ services:
     container_name: loja-mysql
     environment:
       MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+      MYSQL_USER: "${MYSQL_USER}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
     ports:
-      - "3306:3306"
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -19,13 +21,13 @@ services:
       - loja-net
 
   auth-service:
-    build: ./auth-service
+    build: ./backend/auth-service
     image: loja/auth-service:dev
     container_name: loja-auth
     environment:
-      DB_URL: "jdbc:mysql://mysql:3306/loja_auth?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
-      DB_USERNAME: root
-      DB_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+      DB_URL: "jdbc:mysql://mysql:3306/loja_auth?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      DB_USERNAME: "${MYSQL_USER}"
+      DB_PASSWORD: "${MYSQL_PASSWORD}"
     ports:
       - "8081:8081"
     depends_on:
@@ -41,13 +43,13 @@ services:
       - loja-net
 
   core-service:
-    build: ./core-service
+    build: ./backend/core-service
     image: loja/core-service:dev
     container_name: loja-core
     environment:
-      DB_URL: "jdbc:mysql://mysql:3306/loja_core?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
-      DB_USERNAME: root
-      DB_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
+      DB_URL: "jdbc:mysql://mysql:3306/loja_core?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      DB_USERNAME: "${MYSQL_USER}"
+      DB_PASSWORD: "${MYSQL_PASSWORD}"
     ports:
       - "8082:8082"
     depends_on:
@@ -59,6 +61,42 @@ services:
       timeout: 5s
       retries: 5
       start_period: 40s
+    networks:
+      - loja-net
+
+  auth-test:
+    image: maven:3.9-eclipse-temurin-21
+    profiles: ["test"]
+    working_dir: /app
+    command: ["mvn", "-B", "test"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/loja_auth_test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      DB_USERNAME: "${MYSQL_USER}"
+      DB_PASSWORD: "${MYSQL_PASSWORD}"
+    volumes:
+      - ./backend/auth-service:/app
+      - "${USERPROFILE}/.m2/repository:/root/.m2/repository"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - loja-net
+
+  core-test:
+    image: maven:3.9-eclipse-temurin-21
+    profiles: ["test"]
+    working_dir: /app
+    command: ["mvn", "-B", "test"]
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/loja_core_test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
+      DB_USERNAME: "${MYSQL_USER}"
+      DB_PASSWORD: "${MYSQL_PASSWORD}"
+    volumes:
+      - ./backend/core-service:/app
+      - "${USERPROFILE}/.m2/repository:/root/.m2/repository"
+    depends_on:
+      mysql:
+        condition: service_healthy
     networks:
       - loja-net
 
