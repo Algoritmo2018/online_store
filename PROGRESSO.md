@@ -1,7 +1,7 @@
 # Progresso: loja virtual
 
 Última atualização: 2027-01-01
-Passo atual: 0.5 (Docker Compose)
+Passo atual: 1.1 (modelo de dados)
 
 ## Regras de trabalho
 
@@ -15,17 +15,17 @@ Passo atual: 0.5 (Docker Compose)
 
 ## Erros por corrigir
 
-- [ ] E1. Senha antiga no histórico do Git: usar uma nova no `.env`
+- [x] E1. Senha antiga no histórico do Git: usar uma nova no `.env`
 - [x] E2. Java 21 nos `pom.xml` e nos `Dockerfile`
 - [x] E3. Erros de escrita nos `SecurityConfig` e nos controllers
 - [x] E4. Classes principais no pacote certo
-- [ ] E5. `docker-compose.yml`: caminhos do `build` errados
+- [x] E5. `docker-compose.yml`: caminhos do `build` errados
 - [x] E6. `application.yml` lê `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`
-- [ ] E7. Falta `docker/mysql/init.sql`
-- [ ] E8. `/actuator/health` bloqueado pelo `SecurityConfig`
-- [ ] E9. Porta 3306 ocupada: usar a 3307
-- [ ] E10. Aplicação liga-se à base de dados como `root`
-- [ ] E11. `ddl-auto: update` em vez de migrations
+- [x] E7. Falta `docker/mysql/init.sql`
+- [x] E8. `/actuator/health` bloqueado pelo `SecurityConfig`
+- [x] E9. Porta 3306 ocupada: usar a 3307
+- [x] E10. Aplicação liga-se à base de dados como `root`
+- [x] E11. `ddl-auto: update` em vez de migrations
 - [x] E12. `.gitignore` na raiz
 
 ## Plano
@@ -35,8 +35,8 @@ Passo atual: 0.5 (Docker Compose)
 - [x] 0.2 Java 21 (E2)
 - [x] 0.3 Erros de escrita e compilação (E3)
 - [x] 0.4 Classes principais e testes no pacote certo (E4)
-- [ ] 0.5 Docker Compose, `.env` e `/actuator/health` (E1, E5, E7, E8, E9, E10)
-- [ ] 0.6 Os dois ping a dar 200 e os testes a passar no Docker
+- [x] 0.5 Docker Compose, `.env` e `/actuator/health` (E1, E5, E7, E8, E9, E10)
+- [x] 0.6 Os dois ping a dar 200 e os testes a passar no Docker
 
 ### Etapa 1: modelo de dados
 - [ ] 1.1 Completar `modelDatabase`: preço, stock, senha, perfil, pedidos, endereços e relações
