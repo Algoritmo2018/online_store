@@ -5,8 +5,8 @@ spring:
   application:
     name: core-service
   datasource:
-    url: "${DB_URL:jdbc:mysql://localhost:3306/loja_core?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC}"
-    username: "${DB_USERNAME:root}"
+    url: "${DB_URL}"
+    username: "${DB_USERNAME}"
     password: "${DB_PASSWORD}"
   jpa:
     open-in-view: false
